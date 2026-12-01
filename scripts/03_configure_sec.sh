@@ -45,7 +45,9 @@ if command -v getenforce >/dev/null 2>&1 && [ "$(getenforce)" != "Disabled" ]; t
     setsebool -P httpd_can_network_connect_db on
     semanage fcontext -a -t httpd_sys_content_t "/var/www/webapp(/.*)?" 2>/dev/null || \
         semanage fcontext -m -t httpd_sys_content_t "/var/www/webapp(/.*)?"
+    semanage fcontext -a -t bin_t "/var/www/webapp/venv/bin(/.*)?" 2>/dev/null || \
+        semanage fcontext -m -t bin_t "/var/www/webapp/venv/bin(/.*)?"
     semanage fcontext -a -t httpd_log_t "/var/log/webapp(/.*)?" 2>/dev/null || \
         semanage fcontext -m -t httpd_log_t "/var/log/webapp(/.*)?"
-    restorecon -Rv /var/www/webapp /var/log/webapp >/dev/null
+    restorecon -Rv /var/www/webapp /var/log/webapp /etc/webapp >/dev/null
 fi
